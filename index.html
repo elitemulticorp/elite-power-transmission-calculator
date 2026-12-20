@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Free open-source calculators for coupling torque, belt and pulley drives, roller chain and sprockets, bearing L10 life and conveyor speed. By Elite Multicorp, Miraj.">
+  <title>Elite Power Transmission Calculator — Free Open Source</title>
+  <style>
+    :root{--navy:#071a3a;--navy2:#0d2b5c;--red:#d71920;--red2:#a80f16;--ink:#14213d;--muted:#5d6b82;--line:#dbe3ef;--bg:#f4f7fb;--card:#fff;--ok:#087f5b;--warn:#9a5b00;--radius:18px;--shadow:0 18px 45px rgba(7,26,58,.13)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+    a{color:inherit}.wrap{width:min(1120px,calc(100% - 32px));margin-inline:auto}
+    header{background:radial-gradient(circle at 88% 0,rgba(215,25,32,.42),transparent 34%),linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:22px 0 54px}
+    .topbar{display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{font-weight:900;letter-spacing:.02em;font-size:1.25rem}.brand span{color:#ff4d55}.brand small{display:block;font-size:.68rem;letter-spacing:.24em;color:#c8d6ee;font-weight:700}
+    .badge{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 12px;font-size:.82rem;font-weight:700;white-space:nowrap}
+    .hero{max-width:780px;padding-top:52px}.eyebrow{color:#ffb3b8;font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:.78rem}h1{font-size:clamp(2.2rem,6vw,4.4rem);line-height:1.02;margin:.35rem 0 1rem;letter-spacing:-.04em}.hero p{font-size:clamp(1rem,2.4vw,1.22rem);color:#dce7f8;max-width:680px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:13px 20px;font-weight:800;text-decoration:none;cursor:pointer;font-size:.96rem}.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:var(--red2)}.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.35)}.btn-navy{background:var(--navy);color:#fff}.btn-light{background:#eef3fa;color:var(--navy)}
+    main{margin-top:-30px;padding-bottom:56px}.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:clamp(18px,4vw,34px)}
+    .tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:22px;scrollbar-width:thin}.tab{flex:0 0 auto;border:1px solid var(--line);background:#f7f9fc;color:var(--muted);border-radius:999px;padding:10px 15px;font-weight:800;cursor:pointer}.tab[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+    .calculator{display:none}.calculator.active{display:block}.calc-head{display:flex;justify-content:space-between;gap:18px;align-items:start;margin-bottom:20px}.calc-head h2{margin:0;font-size:clamp(1.45rem,3vw,2rem);letter-spacing:-.025em}.calc-head p{margin:.35rem 0 0;color:var(--muted);max-width:650px}.formula{background:#fff1f2;color:#8f1016;border:1px solid #ffd0d4;padding:9px 12px;border-radius:12px;font-weight:800;white-space:nowrap;font-size:.9rem}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:15px;align-content:start}label{font-weight:750;font-size:.92rem}label span{display:block;color:var(--muted);font-weight:550;font-size:.8rem;margin-top:2px}input,select{width:100%;margin-top:7px;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;font:inherit;background:#fff;color:var(--ink)}input:focus,select:focus{outline:3px solid rgba(215,25,32,.16);border-color:var(--red)}
+    .result{background:linear-gradient(160deg,#081d42,#0e326e);color:#fff;border-radius:20px;padding:22px;min-height:100%}.result h3{margin:0 0 14px;font-size:1rem;letter-spacing:.08em;text-transform:uppercase;color:#bcd0ef}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px}.metric{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13);border-radius:15px;padding:14px}.metric small{display:block;color:#bcd0ef;font-weight:700}.metric strong{display:block;font-size:1.35rem;line-height:1.2;margin-top:3px;overflow-wrap:anywhere}.metric em{font-style:normal;color:#dce7f8;font-size:.86rem}.note{margin:16px 0 0;color:#dce7f8;font-size:.92rem}.warning{color:#ffd28a!important;font-weight:750}.error{color:#ffb3b8!important;font-weight:750}
+    .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.actions .btn{padding:11px 16px}
+    .info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}.info{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}.info h3{margin:.1rem 0 .45rem}.info p{margin:0;color:var(--muted)}
+    .disclaimer{margin-top:22px;background:#fff8e6;border:1px solid #f2d492;border-radius:16px;padding:17px 19px;color:#5f4700}
+    footer{background:var(--navy);color:#c8d6ee;padding:34px 0}.footer-grid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}footer strong{color:#fff}.footer-links{display:flex;gap:18px;flex-wrap:wrap}
+    @media(max-width:820px){.grid{grid-template-columns:1fr}.info-grid{grid-template-columns:1fr}.calc-head{display:block}.formula{display:inline-block;margin-top:12px;white-space:normal}.badge{display:none}.hero{padding-top:36px}}
+    @media(max-width:520px){.fields,.metrics{grid-template-columns:1fr}.wrap{width:calc(100% - 22px)}.panel{border-radius:18px}.actions .btn{width:100%}}
+    @media print{header .hero-actions,.tabs,.actions,footer{display:none}body{background:#fff}main{margin:0}.panel{box-shadow:none;border:0}.calculator{display:none!important}.calculator.active{display:block!important}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand"><span>ELITE</span> MULTICORP<small>TRANSMISSION HUB · MIRAJ</small></div>
+      <div class="badge">Free · Open Source · No sign-up</div>
+    </div>
+    <section class="hero">
+      <div class="eyebrow">Powering industry, delivering excellence</div>
+      <h1>Power Transmission Calculator</h1>
+      <p>Quick, transparent calculations for couplings, belts and pulleys, roller chains and sprockets, bearing life and conveyor speed — built for maintenance teams, engineers and students.</p>
+      <div class="hero-actions">
+        <a class="btn btn-red" href="#calculator">Start calculating</a>
+        <a class="btn btn-ghost" href="https://www.elitemulticorp.com" target="_blank" rel="noopener">Visit Elite Multicorp</a>
+      </div>
+    </section>
+  </div>
+</header>
+
+<main class="wrap" id="calculator">
+  <section class="panel" aria-label="Power transmission calculators">
+    <div class="tabs" role="tablist" aria-label="Calculator type">
+      <button class="tab" role="tab" aria-selected="true" data-target="coupling">Coupling torque</button>
+      <button class="tab" role="tab" aria-selected="false" data-target="belt">Belt &amp; pulley</button>
+      <button class="tab" role="tab" aria-selected="false" data-target="chain">Chain &amp; sprocket</button>
+      <button class="tab" role="tab" aria-selected="false" data-target="bearing">Bearing life</button>
+      <button class="tab" role="tab" aria-selected="false" data-target="conveyor">Conveyor speed</button>
+    </div>
+
+    <article class="calculator active" id="coupling" data-title="Coupling torque">
+      <div class="calc-head"><div><h2>Coupling torque &amp; service factor</h2><p>Find the minimum coupling torque rating from motor power, speed and duty. Always also check bore, maximum speed, misalignment and temperature.</p></div><div class="formula">T = 9550 × kW ÷ rpm</div></div>
+      <div class="grid">
+        <div class="fields">
+          <label>Motor power (kW)<input id="couplingPower" type="number" min="0" step="any" value="75"></label>
+          <label>Speed (rpm)<input id="couplingSpeed" type="number" min="0" step="any" value="1480"></label>
+          <label>Application / service factor
+            <select id="couplingFactor">
+              <option value="1.25">Uniform — pump / fan (1.25)</option>
+              <option value="1.5" selected>Conveyor / general industry (1.50)</option>
+              <option value="1.75">Moderate shock — mixer (1.75)</option>
+              <option value="2">Heavy shock — crusher / mill (2.00)</option>
+              <option value="2.5">Very heavy shock (2.50)</option>
+            </select><span>Indicative only; use the coupling maker’s table for final selection.</span>
+          </label>
+        </div>
+        <div class="result" aria-live="polite"><h3>Result</h3><div class="metrics" id="couplingResult"></div><p class="note" id="couplingNote"></p></div>
+      </div>
+    </article>
+
+    <article class="calculator" id="belt" data-title="Belt and pulley drive">
+      <div class="calc-head"><div><h2>Belt &amp; pulley drive</h2><p>Use pitch/datum pulley diameters for V-belts. The result gives driven speed, belt speed, exact open-belt length and small-pulley wrap.</p></div><div class="formula">n₂ = n₁ × d₁ ÷ d₂</div></div>
+      <div class="grid">
+        <div class="fields">
+          <label>Driver pulley Ø (mm)<input id="beltDriverDia" type="number" min="0" step="any" value="140"></label>
+          <label>Driven pulley Ø (mm)<input id="beltDrivenDia" type="number" min="0" step="any" value="355"></label>
+          <label>Driver speed (rpm)<input id="beltSpeedInput" type="number" min="0" step="any" value="1750"></label>
+          <label>Centre distance (mm)<input id="beltCentre" type="number" min="0" step="any" value="600"></label>
+          <label>Slip (%)<input id="beltSlip" type="number" min="0" max="99" step="any" value="1"><span>Use 0 for a no-slip theoretical result.</span></label>
+        </div>
+        <div class="result" aria-live="polite"><h3>Result</h3><div class="metrics" id="beltResult"></div><p class="note" id="beltNote"></p></div>
+      </div>
+    </article>
+
+    <article class="calculator" id="chain" data-title="Chain and sprocket drive">
+      <div class="calc-head"><div><h2>Roller chain &amp; sprocket</h2><p>Calculate ratio, driven speed, sprocket pitch diameters, chain speed and links. Recommended links are rounded up to an even number.</p></div><div class="formula">D = pitch ÷ sin(180° ÷ teeth)</div></div>
+      <div class="grid">
+        <div class="fields">
+          <label>Chain pitch (mm)<input id="chainPitch" type="number" min="0" step="any" value="25.4"><span>Examples: 12.7, 15.875, 19.05, 25.4 mm.</span></label>
+          <label>Driver teeth<input id="chainDriverTeeth" type="number" min="6" step="1" value="19"></label>
+          <label>Driven teeth<input id="chainDrivenTeeth" type="number" min="6" step="1" value="57"></label>
+          <label>Driver speed (rpm)<input id="chainSpeedInput" type="number" min="0" step="any" value="960"></label>
+          <label>Centre distance (mm)<input id="chainCentre" type="number" min="0" step="any" value="1016"></label>
+        </div>
+        <div class="result" aria-live="polite"><h3>Result</h3><div class="metrics" id="chainResult"></div><p class="note" id="chainNote"></p></div>
+      </div>
+    </article>
+
+    <article class="calculator" id="bearing" data-title="Bearing L10 life">
+      <div class="calc-head"><div><h2>Bearing basic rating life (L10)</h2><p>ISO 281 basic life from catalogue dynamic rating C and equivalent dynamic load P. Lubrication and contamination factors are not included.</p></div><div class="formula">L10 = (C ÷ P)<sup>p</sup></div></div>
+      <div class="grid">
+        <div class="fields">
+          <label>Bearing type<select id="bearingType"><option value="ball">Ball bearing (p = 3)</option><option value="roller">Roller bearing (p = 10/3)</option></select></label>
+          <label>Dynamic rating C (kN)<input id="bearingC" type="number" min="0" step="any" value="62"></label>
+          <label>Equivalent load P (kN)<input id="bearingP" type="number" min="0" step="any" value="8"></label>
+          <label>Bearing speed (rpm)<input id="bearingSpeed" type="number" min="0" step="any" value="1480"></label>
+        </div>
+        <div class="result" aria-live="polite"><h3>Result</h3><div class="metrics" id="bearingResult"></div><p class="note" id="bearingNote"></p></div>
+      </div>
+    </article>
+
+    <article class="calculator" id="conveyor" data-title="Conveyor speed">
+      <div class="calc-head"><div><h2>Conveyor / elevator speed</h2><p>Head-pulley surface speed, with an optional throughput estimate when you know the material loading per metre of belt.</p></div><div class="formula">v = π × D × n ÷ 60</div></div>
+      <div class="grid">
+        <div class="fields">
+          <label>Head pulley Ø (mm)<input id="conveyorDia" type="number" min="0" step="any" value="500"></label>
+          <label>Pulley speed (rpm)<input id="conveyorSpeedInput" type="number" min="0" step="any" value="60"></label>
+          <label>Material load (kg/m)<input id="conveyorLoad" type="number" min="0" step="any" value="40"><span>Optional. Depends on bulk density, belt fill and incline.</span></label>
+        </div>
+        <div class="result" aria-live="polite"><h3>Result</h3><div class="metrics" id="conveyorResult"></div><p class="note" id="conveyorNote"></p></div>
+      </div>
+    </article>
+
+    <div class="actions">
+      <button class="btn btn-red" id="whatsappBtn" type="button">Send result to Elite Multicorp on WhatsApp</button>
+      <button class="btn btn-light" id="copyBtn" type="button">Copy result summary</button>
+      <button class="btn btn-light" type="button" onclick="window.print()">Print / save PDF</button>
+    </div>
+  </section>
+
+  <section class="info-grid" aria-label="About this tool">
+    <div class="info"><h3>Built for real plant work</h3><p>Couplings, pulleys, belts, chains, sprockets, bearings and conveyor components are Elite Multicorp’s everyday product range.</p></div>
+    <div class="info"><h3>Open and inspectable</h3><p>The formulas are in a small dependency-free JavaScript file with automated tests, so anyone can verify, reuse or improve them.</p></div>
+    <div class="info"><h3>From calculation to enquiry</h3><p>Send your result on WhatsApp and Elite Multicorp can help match it to a suitable product, size and brand.</p></div>
+  </section>
+
+  <div class="disclaimer"><strong>Important:</strong> These are preliminary calculations for guidance and product enquiry. Final selection must be confirmed against the manufacturer’s catalogue, actual duty cycle, starting/peak torque, shaft sizes, alignment, environment, lubrication and safety requirements.</div>
+</main>
+
+<footer>
+  <div class="wrap footer-grid">
+    <div><strong>Elite Multicorp</strong><br>Miraj, Maharashtra · Couplings · Bearings · Chains · Pulleys · Conveyor Spares</div>
+    <div class="footer-links">
+      <a href="tel:+919158855885">91588 55885</a>
+      <a href="mailto:elitemulticorp@gmail.com">elitemulticorp@gmail.com</a>
+      <a href="https://www.elitemulticorp.com" target="_blank" rel="noopener">elitemulticorp.com</a>
+      <a href="https://www.instagram.com/elitemulticorp" target="_blank" rel="noopener">@elitemulticorp</a>
+    </div>
+  </div>
+</footer>
+
+<script src="src/calculations.js"></script>
+<script>
+(function(){
+  "use strict";
+  const C = window.EliteCalculations;
+  const $ = id => document.getElementById(id);
+  const fmt = (value, digits=2) => Number(value).toLocaleString("en-IN",{maximumFractionDigits:digits,minimumFractionDigits:digits});
+  const metric = (label,value,unit="") => `<div class="metric"><small>${label}</small><strong>${value}</strong>${unit?`<em>${unit}</em>`:""}</div>`;
+  let activeSummary = "";
+
+  function setResult(id, noteId, metrics, note, summary, warning=false){
+    $(id).innerHTML = metrics.join("");
+    $(noteId).textContent = note;
+    $(noteId).className = "note" + (warning ? " warning" : "");
+    if (document.querySelector(".calculator.active").contains($(id))) activeSummary = summary;
+  }
+  function setError(id, noteId, error){
+    $(id).innerHTML = metric("Check input","—");
+    $(noteId).textContent = error.message;
+    $(noteId).className = "note error";
+    if (document.querySelector(".calculator.active").contains($(id))) activeSummary = "";
+  }
+
+  function calculateCoupling(){
+    try{
+      const r=C.couplingTorque({powerKw:$("couplingPower").value,speedRpm:$("couplingSpeed").value,serviceFactor:$("couplingFactor").value});
+      const summary=`Coupling torque: ${fmt(r.powerKw)} kW (${fmt(r.powerHp)} hp) at ${fmt(r.speedRpm,0)} rpm, service factor ${fmt(r.serviceFactor)}. Nominal torque ${fmt(r.nominalTorqueNm)} N·m. Minimum coupling rating ${fmt(r.minimumCouplingRatingNm)} N·m (${fmt(r.designTorqueKgm)} kg·m).`;
+      setResult("couplingResult","couplingNote",[
+        metric("Nominal torque",fmt(r.nominalTorqueNm),"N·m"),
+        metric("Minimum coupling rating",fmt(r.minimumCouplingRatingNm),"N·m"),
+        metric("Design torque",fmt(r.designTorqueKgm),"kg·m"),
+        metric("Design torque",fmt(r.designTorqueLbFt),"lb·ft")
+      ],"Select the first catalogue coupling rated at or above the minimum rating, then check bore, speed and misalignment.",summary);
+    }catch(e){setError("couplingResult","couplingNote",e)}
+  }
+
+  function calculateBelt(){
+    try{
+      const r=C.beltDrive({driverDiameterMm:$("beltDriverDia").value,drivenDiameterMm:$("beltDrivenDia").value,driverSpeedRpm:$("beltSpeedInput").value,centreDistanceMm:$("beltCentre").value,slipPercent:$("beltSlip").value});
+      const summary=`Belt drive: ratio ${fmt(r.ratio,3)}:1, driven speed ${fmt(r.drivenSpeedRpm,1)} rpm, belt speed ${fmt(r.beltSpeedMps)} m/s, calculated belt length ${fmt(r.beltLengthMm,1)} mm, small-pulley wrap ${fmt(r.smallPulleyWrapDeg,1)}°.`;
+      setResult("beltResult","beltNote",[
+        metric("Driven speed",fmt(r.drivenSpeedRpm,1),"rpm"),
+        metric("Speed ratio",fmt(r.ratio,3)+":1"),
+        metric("Belt speed",fmt(r.beltSpeedMps),"m/s"),
+        metric("Belt length",fmt(r.beltLengthMm,1),"mm"),
+        metric("Belt length",fmt(r.beltLengthInches,2),"inches"),
+        metric("Small-pulley wrap",fmt(r.smallPulleyWrapDeg,1),"degrees")
+      ],r.wrapWarning?"Warning: small-pulley wrap is below 120°. Increase centre distance or use an idler / revised drive.":"Choose the nearest standard belt length and provide centre-distance adjustment for tensioning.",summary,r.wrapWarning);
+    }catch(e){setError("beltResult","beltNote",e)}
+  }
+
+  function calculateChain(){
+    try{
+      const r=C.chainDrive({pitchMm:$("chainPitch").value,driverTeeth:$("chainDriverTeeth").value,drivenTeeth:$("chainDrivenTeeth").value,driverSpeedRpm:$("chainSpeedInput").value,centreDistanceMm:$("chainCentre").value});
+      const summary=`Chain drive: ratio ${fmt(r.ratio,3)}:1, driven speed ${fmt(r.drivenSpeedRpm,1)} rpm, driver pitch Ø ${fmt(r.driverPitchDiameterMm,1)} mm, driven pitch Ø ${fmt(r.drivenPitchDiameterMm,1)} mm, chain speed ${fmt(r.chainSpeedMps)} m/s, recommended ${r.recommendedLinks} links (${fmt(r.recommendedLengthMm,1)} mm).`;
+      setResult("chainResult","chainNote",[
+        metric("Driven speed",fmt(r.drivenSpeedRpm,1),"rpm"),
+        metric("Speed ratio",fmt(r.ratio,3)+":1"),
+        metric("Driver pitch Ø",fmt(r.driverPitchDiameterMm,1),"mm"),
+        metric("Driven pitch Ø",fmt(r.drivenPitchDiameterMm,1),"mm"),
+        metric("Recommended chain",r.recommendedLinks,"links"),
+        metric("Chain length",fmt(r.recommendedLengthMm,1),"mm")
+      ],r.centreDistanceWarning?`Centre distance is ${fmt(r.centreDistancePitches,1)} pitches. About 30–50 pitches is commonly preferred where space allows.`:`Centre distance is ${fmt(r.centreDistancePitches,1)} pitches. Confirm chain rating, lubrication and sprocket bore/keyway before ordering.`,summary,r.centreDistanceWarning);
+    }catch(e){setError("chainResult","chainNote",e)}
+  }
+
+  function calculateBearing(){
+    try{
+      const r=C.bearingLife({dynamicRatingC:$("bearingC").value,equivalentLoadP:$("bearingP").value,speedRpm:$("bearingSpeed").value,type:$("bearingType").value});
+      const summary=`Bearing L10 life: C/P ${fmt(r.loadRatio)}, L10 ${fmt(r.l10MillionRevolutions,1)} million revolutions, L10h ${fmt(r.l10Hours,0)} hours at the entered speed.`;
+      setResult("bearingResult","bearingNote",[
+        metric("C / P ratio",fmt(r.loadRatio)),
+        metric("L10 life",fmt(r.l10MillionRevolutions,1),"million revolutions"),
+        metric("L10 life",fmt(r.l10Hours,0),"operating hours"),
+        metric("Continuous running",fmt(r.l10YearsAt24x7,2),"years at 24×7")
+      ],r.highLoadWarning?"Warning: P is more than half of C. Check the bearing selection and manufacturer limits carefully.":"Basic L10 only. Real life also depends on lubrication, contamination, temperature, fits, clearance and mounting.",summary,r.highLoadWarning);
+    }catch(e){setError("bearingResult","bearingNote",e)}
+  }
+
+  function calculateConveyor(){
+    try{
+      const r=C.conveyorSpeed({pulleyDiameterMm:$("conveyorDia").value,pulleySpeedRpm:$("conveyorSpeedInput").value,linearLoadKgPerM:$("conveyorLoad").value});
+      const summary=`Conveyor speed: ${fmt(r.beltSpeedMps,3)} m/s (${fmt(r.beltSpeedMPerMin,1)} m/min). Estimated throughput at entered loading: ${fmt(r.throughputTonnesPerHour,1)} tonnes/hour.`;
+      setResult("conveyorResult","conveyorNote",[
+        metric("Belt speed",fmt(r.beltSpeedMps,3),"m/s"),
+        metric("Belt speed",fmt(r.beltSpeedMPerMin,1),"m/min"),
+        metric("Estimated throughput",fmt(r.throughputTonnesPerHour,1),"tonnes/hour")
+      ],"Throughput is only as accurate as the kg/m material loading entered. Belt width, bulk density, fill, incline and spillage must be checked for design.",summary);
+    }catch(e){setError("conveyorResult","conveyorNote",e)}
+  }
+
+  const calculators={coupling:calculateCoupling,belt:calculateBelt,chain:calculateChain,bearing:calculateBearing,conveyor:calculateConveyor};
+  function calculateAll(){Object.values(calculators).forEach(fn=>fn())}
+
+  document.querySelectorAll(".tab").forEach(tab=>{
+    tab.addEventListener("click",()=>{
+      document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected","false"));
+      tab.setAttribute("aria-selected","true");
+      document.querySelectorAll(".calculator").forEach(c=>c.classList.toggle("active",c.id===tab.dataset.target));
+      calculators[tab.dataset.target]();
+    });
+  });
+  document.querySelectorAll("input,select").forEach(el=>el.addEventListener("input",calculateAll));
+
+  $("whatsappBtn").addEventListener("click",()=>{
+    if(!activeSummary){alert("Please correct the calculator inputs first.");return}
+    const title=document.querySelector(".calculator.active").dataset.title;
+    const text=`Hello Elite Multicorp, I used your Power Transmission Calculator.\n\n${title}\n${activeSummary}\n\nPlease help me select the suitable product and quote.`;
+    window.open("https://wa.me/919158855885?text="+encodeURIComponent(text),"_blank","noopener");
+  });
+  $("copyBtn").addEventListener("click",async()=>{
+    if(!activeSummary){alert("Please correct the calculator inputs first.");return}
+    try{await navigator.clipboard.writeText(activeSummary);$("copyBtn").textContent="Copied ✓";setTimeout(()=>$("copyBtn").textContent="Copy result summary",1800)}
+    catch(e){alert(activeSummary)}
+  });
+
+  calculateAll();
+})();
+</script>
+</body>
+</html>
